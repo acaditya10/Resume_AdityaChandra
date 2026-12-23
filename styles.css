@@ -1,0 +1,360 @@
+/* -------------------- Tokens -------------------- */
+:root {
+  --desk: #e9ecf1;
+  --paper: #ffffff;
+  --ink: #141518;
+  --muted: #42474f;
+  --link: #1a4f9c;
+  --rule: #141518;
+  --fab-bg: #141518;
+  --fab-fg: #ffffff;
+  --font-serif: "Latin Modern Roman", "CMU Serif", "Computer Modern", "Times New Roman", Times, Georgia, serif;
+  --font-ui: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* -------------------- Base -------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 32px 16px 96px;
+  background: var(--desk);
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: 10pt;
+  line-height: 1.2;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--link);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* -------------------- Paper sheet -------------------- */
+.sheet {
+  width: 210mm;
+  max-width: 100%;
+  min-height: 297mm;
+  margin: 0 auto;
+  padding: 0.5in 0.6in;
+  background: var(--paper);
+  box-shadow: 0 14px 44px rgba(18, 26, 40, 0.11), 0 1px 4px rgba(18, 26, 40, 0.06);
+}
+
+/* -------------------- Header -------------------- */
+.header {
+  text-align: center;
+}
+
+.name {
+  margin: 0;
+  font-size: 17pt;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.role {
+  margin: 4pt 0 6pt;
+  font-size: 12pt;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.contact {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3pt;
+}
+
+.contact-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 1.1em;
+}
+
+.contact a,
+.inline-link {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3em;
+  white-space: nowrap;
+}
+
+.icon {
+  width: 0.85em;
+  height: 0.85em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform: translateY(0.06em);
+}
+
+/* -------------------- Sections -------------------- */
+.section {
+  margin-top: 7pt;
+}
+
+.section h2 {
+  margin: 0 0 3pt;
+  padding-bottom: 2pt;
+  border-bottom: 0.75px solid var(--rule);
+  font-size: 12pt;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.entry + .entry {
+  margin-top: 6pt;
+}
+
+.entry-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1em;
+}
+
+.entry-primary,
+.entry-meta {
+  font-weight: 700;
+}
+
+.entry-meta {
+  white-space: nowrap;
+}
+
+.entry-italic {
+  font-style: italic;
+  font-weight: 400;
+}
+
+.inline-link {
+  margin-left: 0.35em;
+  font-weight: 400;
+}
+
+.stack {
+  margin: 1pt 0 0;
+}
+
+.project-link {
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 0.6px;
+  text-underline-offset: 2px;
+}
+
+/* -------------------- Bullets -------------------- */
+.bullets {
+  margin: 3pt 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bullets li {
+  position: relative;
+  padding-left: 1.15em;
+}
+
+.bullets li + li {
+  margin-top: 1.5pt;
+}
+
+.bullets li::before {
+  content: "\2022";
+  position: absolute;
+  left: 0.15em;
+  top: 0;
+  font-size: 0.6em;
+  line-height: 2;
+}
+
+/* -------------------- Skills -------------------- */
+.skills p + p {
+  margin-top: 1.5pt;
+}
+
+.skills p {
+  margin: 0;
+}
+
+/* -------------------- Floating print button -------------------- */
+.print-fab {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--fab-bg);
+  color: var(--fab-fg);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(18, 26, 40, 0.24), 0 1px 3px rgba(18, 26, 40, 0.2);
+  transition: transform 140ms ease, box-shadow 140ms ease, background-color 140ms ease;
+}
+
+.print-fab:hover {
+  transform: translateY(-2px);
+  background: #262a31;
+  box-shadow: 0 12px 28px rgba(18, 26, 40, 0.28);
+}
+
+.print-fab:active {
+  transform: translateY(0);
+}
+
+.print-fab:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 3px;
+}
+
+.print-fab__icon {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.print-fab__hint {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 10px);
+  padding: 7px 11px;
+  border-radius: 6px;
+  background: var(--fab-bg);
+  color: var(--fab-fg);
+  font-size: 11.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(4px);
+  transition: opacity 140ms ease, transform 140ms ease;
+}
+
+.print-fab:hover .print-fab__hint,
+.print-fab:focus-visible .print-fab__hint {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* -------------------- Responsive -------------------- */
+@media (max-width: 640px) {
+  body {
+    padding: 0;
+    background: var(--paper);
+  }
+
+  .sheet {
+    min-height: 100vh;
+    padding: 24px 20px 96px;
+    box-shadow: none;
+  }
+
+  .entry-line {
+    flex-wrap: wrap;
+    gap: 0 1em;
+  }
+
+  .contact a,
+  .inline-link {
+    white-space: normal;
+  }
+
+  .print-fab {
+    right: 16px;
+    bottom: 16px;
+  }
+}
+
+/* -------------------- Print (A4, matches LaTeX geometry) -------------------- */
+@page {
+  size: A4;
+  margin: 0.5in 0.6in;
+}
+
+@media print {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background: #fff;
+  }
+
+  .sheet {
+    width: auto;
+    max-width: none;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+  }
+
+  .print-fab {
+    display: none !important;
+  }
+
+  .section h2 {
+    border-bottom-width: 0.4pt;
+  }
+
+  /* Equivalent to hyperref's hidelinks */
+  a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .project-link {
+    text-decoration: underline;
+    text-decoration-thickness: 0.4pt;
+  }
+
+  .entry,
+  .section {
+    break-inside: avoid;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .print-fab,
+  .print-fab__hint {
+    transition: none;
+  }
+}
